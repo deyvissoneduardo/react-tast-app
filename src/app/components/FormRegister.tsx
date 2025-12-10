@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 
-export default function FormRegister() {
+export default function FormRegister({action}: {action: (data: FormData) => Promise<void>}) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <form className="grid gap-y-6">
+    <form className="grid gap-y-6" action={action}>
       <fieldset className="grid">
         <label className="text-[#7b7c7b]" htmlFor="username">
           Nome Completo
